@@ -1,0 +1,31 @@
+# Build every push and pull request; each push to master publishes a release and moves the
+# stable channel that game servers may follow (titantf/titan#60). The steps live in
+# titantf/.github .github/workflows/sourcemod-plugin.yml. Rollback: set the repository variable
+# PLUGINS_STABLE_HOLD=true, then run this workflow by hand with `promote: <older tag>`.
+# One server only: `sudo plugin-pull-rollback <instance> <this repo>` (titantf/titan game/server/PLUGIN-UPDATES.md).
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      promote:
+        description: Release tag to make the stable channel (empty = build and release)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    uses: titantf/.github/.github/workflows/sourcemod-plugin.yml@d7d75dc3dad77dfa7601a9091d06d46ae985115b # main
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      version: "1.0"
+      promote: ${{ inputs.promote }}
