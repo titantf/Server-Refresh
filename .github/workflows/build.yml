@@ -2,7 +2,7 @@
 # stable channel that game servers may follow (titantf/titan#60). The steps live in
 # titantf/.github .github/workflows/sourcemod-plugin.yml. Rollback: set the repository variable
 # PLUGINS_STABLE_HOLD=true, then run this workflow by hand with `promote: <older tag>`.
-# One server only: `sudo plugin-pull-rollback <instance> <this repo>` (titantf/titan game/server/PLUGIN-UPDATES.md).
+# One server only: `sudo plugin-pull-rollback <instance>` (titantf/titan game/server/PLUGIN-UPDATES.md).
 name: Build
 
 on:

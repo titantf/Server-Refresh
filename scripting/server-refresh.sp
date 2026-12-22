@@ -104,7 +104,7 @@ public void OnPluginStart()
 	
 	cvWeeklyRestartDay = CreateConVar("sm_restart_weekly_day", "sun", "On which day should the restart happen in 3 letters (Default = sun)");
 	cvWeeklyRestartDay.GetString(g_sWeeklyRestartDay, sizeof(g_sWeeklyRestartDay));
-	strcopy(g_sWeeklyRestartDay, sizeof(g_sWeeklyRestartDay), StringToLower(g_sWeeklyRestartDay));
+	StringToLower(g_sWeeklyRestartDay);
 	
 	cvWeeklyRestartTime = CreateConVar("sm_restart_weekly_time", "0500", "At what hour and minute should the restart happen in 4 digits (Minimum = 0000, Maximum = 2359, Default = 0500)");
 	cvWeeklyRestartTime.GetString(g_sWeeklyRestartTime, sizeof(g_sWeeklyRestartTime));
@@ -140,7 +140,7 @@ public void OnPluginStart()
 }
 
 // called when a cvar is changed
-public int OnCvarChanged(ConVar cvar, const char[] oldValue, const char[] newValue)
+public void OnCvarChanged(ConVar cvar, const char[] oldValue, const char[] newValue)
 {
 	// updating cvar values when they change
 	if (cvar == cvRestartMessage)
@@ -200,7 +200,7 @@ public int OnCvarChanged(ConVar cvar, const char[] oldValue, const char[] newVal
 	if (cvar == cvWeeklyRestartTime)
 	{
 		cvWeeklyRestartTime.GetString(g_sWeeklyRestartTime, sizeof(g_sWeeklyRestartTime));
-		strcopy(g_sWeeklyRestartTime, sizeof(g_sWeeklyRestartTime), StringToLower(g_sWeeklyRestartTime));
+		StringToLower(g_sWeeklyRestartTime);
 	}
 	
 	if (cvar == cvWeeklyRestartType)
@@ -255,6 +255,8 @@ public Action Timer_HourlyRestart(Handle hTimer)
 			}
 		}
 	}
+	
+	return Plugin_Continue;
 }
 
 // timer function for restarting daily
@@ -277,6 +279,8 @@ public Action Timer_DailyRestart(Handle hTimer)
 			}
 		}
 	}
+	
+	return Plugin_Continue;
 }
 
 // timer function for restarting weekly
@@ -330,6 +334,8 @@ public Action Timer_WeeklyRestart(Handle hTimer)
 			}
 		}
 	}
+	
+	return Plugin_Continue;
 }
 
 // function for restarting
@@ -412,7 +418,7 @@ public Action Timer_Restart(Handle hTimer, int iType)
 }
 
 // stock for converting a string to lower case
-stock char StringToLower(char[] sFormat)
+stock void StringToLower(char[] sFormat)
 {
 	for (int i = 0; i < strlen(sFormat); i++)
 	{
@@ -420,8 +426,6 @@ stock char StringToLower(char[] sFormat)
 			sFormat[i] = CharToLower(sFormat[i]);
 		}
 	}
-	
-	return sFormat;
 }
 
 // stock for getting the number of players connected in the server
