@@ -53,3 +53,11 @@ Please note that all time ConVars are in string.
 | `sm_restart_weekly_time` | At what hour and minute should the restart happen in 4 digits | "0500" |  |  | "0000" | "2359" |
 | `sm_restart_weekly_type` | The type of restart done weekly | 1 | Map | Server |  |  |
 | `sm_restart_weekly_ignoreplayers` | Ignore players on weekly restart | 0 | No | Yes |  |  |
+
+### Commands
+---
+| Command | Description | Access |
+|---------|-------------|--------|
+| `sm_restart_schedule` | Shows every restart that is set up | RCON flag |
+
+All times are in the server's local time. When several restarts fall in the same minute, one runs: weekly before daily before hourly. A restart that does not ignore players is called off when somebody joins during the wait.
